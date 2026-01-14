@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GJ Findings • Blogs, Science & Social Thoughts</title>
+  <meta name="description" content="GJ Findings by Ganesh Jadhav — interesting blogs and videos on social and technical topics." />
+
+  <!-- Open Graph for sharing -->
+  <meta property="og:title" content="GJ Findings" />
+  <meta property="og:description" content="Why? How? When? — blogs and videos with science + social thoughts." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg1:#050816;
+      --bg2:#0b1026;
+      --card:#0f1736cc;
+      --stroke:#ffffff14;
+      --text:#eaf0ff;
+      --muted:#b7c4ff;
+      --accent:#7c5cff;
+      --accent2:#22c55e;
+      --danger:#ef4444;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 15% 10%, #2a1b5e 0%, transparent 55%),
+                  radial-gradient(900px 500px at 85% 20%, #0ea5e9 0%, transparent 52%),
+                  radial-gradient(900px 600px at 35% 95%, #22c55e 0%, transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* subtle floating background shapes */
+    .orb{position:fixed; inset:auto; width:360px; height:360px; border-radius:999px; filter: blur(45px); opacity:.22; z-index:-1;}
+    .orb.one{left:-120px; top:120px; background:#7c5cff; animation: float1 10s ease-in-out infinite;}
+    .orb.two{right:-120px; top:220px; background:#0ea5e9; animation: float2 12s ease-in-out infinite;}
+    .orb.three{left:20%; bottom:-160px; background:#22c55e; animation: float3 14s ease-in-out infinite;}
+    @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-20px)}}
+    @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,18px)}}
+    @keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-25px)}}
+
+    a{color:inherit; text-decoration:none}
+
+    .container{max-width:1150px; margin:0 auto; padding:24px;}
+
+    /* Top bar */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(5,8,22,.78), rgba(5,8,22,.35));
+      border-bottom:1px solid var(--stroke);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 24px;
+      max-width:1150px;
+      margin:0 auto;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:240px;
+    }
+
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(14,165,233,.95));
+      box-shadow: 0 18px 40px rgba(124,92,255,.22);
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+    .logo span{
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+
+    .brand h1{font-size:15px; margin:0; line-height:1.1}
+    .brand p{margin:0; font-size:12px; color:var(--muted); opacity:.95}
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .chip{
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:13px;
+      transition:.2s ease;
+    }
+    .chip:hover{transform:translateY(-1px); background: rgba(255,255,255,.07)}
+
+    .right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:flex-end;
+      min-width:240px;
+    }
+
+    .counter{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      padding:8px 12px;
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+    }
+
+    .counter .label{font-size:11px; color:var(--muted)}
+    .counter .value{font-size:14px; font-weight:800; letter-spacing:.3px}
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding:10px 14px;
+      border-radius:16px;
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(14,165,233,.95));
+      color:white;
+      font-weight:800;
+      box-shadow: 0 18px 45px rgba(124,92,255,.22);
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+
+    .btn.secondary{
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      box-shadow:none;
+      font-weight:700;
+    }
+
+    /* Hero */
+    .hero{
+      padding:28px 0 12px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .hero-card{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(700px 280px at 20% 0%, rgba(124,92,255,.20), transparent 55%),
+                  radial-gradient(600px 240px at 90% 20%, rgba(14,165,233,.18), transparent 55%);
+      z-index:0;
+    }
+
+    .hero-card > *{position:relative; z-index:1}
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:12px;
+    }
+
+    .title{
+      font-size:34px;
+      line-height:1.08;
+      margin:0 0 10px;
+      letter-spacing:-.6px;
+    }
+
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size:14.5px;
+      line-height:1.6;
+      max-width:58ch;
+    }
+
+    .hero-actions{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+
+    .hero-side{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .question-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .qcard{
+      border:1px solid var(--stroke);
+      background: rgba(15,23,54,.65);
+      border-radius:18px;
+      padding:12px;
+      min-height:88px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .qcard::after{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background: radial-gradient(240px 140px at 30% 20%, rgba(124,92,255,.22), transparent 55%),
+                  radial-gradient(240px 140px at 85% 85%, rgba(34,197,94,.18), transparent 55%);
+      opacity:.9;
+      z-index:0;
+    }
+
+    .qcard h3{position:relative; z-index:1; margin:0; font-size:14px}
+    .qcard p{position:relative; z-index:1; margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.45}
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:22px;
+      margin-top:18px;
+      align-items:start;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin:16px 0 10px;
+    }
+
+    .section-title h2{margin:0; font-size:18px; letter-spacing:-.2px}
+    .section-title span{color:var(--muted); font-size:12px}
+
+    .search{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px;
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+    }
+
+    .search input{
+      flex:1;
+      min-width:220px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: rgba(5,8,22,.45);
+      color:var(--text);
+      outline:none;
+    }
+
+    .tabs{display:flex; gap:8px; flex-wrap:wrap}
+
+    .tab{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      font-size:13px;
+      cursor:pointer;
+      transition:.2s ease;
+      user-select:none;
+    }
+
+    .tab.active{
+      background: linear-gradient(135deg, rgba(124,92,255,.85), rgba(14,165,233,.75));
+      border-color: rgba(255,255,255,.22);
+      font-weight:800;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .post{
+      border:1px solid var(--stroke);
+      background: rgba(15,23,54,.55);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      transition:.2s ease;
+      position:relative;
+    }
+
+    .post:hover{transform: translateY(-2px)}
+
+    .cover{
+      height:150px;
+      background: radial-gradient(400px 160px at 20% 20%, rgba(124,92,255,.35), transparent 55%),
+                  radial-gradient(400px 160px at 80% 40%, rgba(14,165,233,.28), transparent 55%),
+                  radial-gradient(400px 160px at 60% 95%, rgba(34,197,94,.22), transparent 55%),
+                  linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cover .badge{
+      position:absolute;
+      left:14px;
+      top:14px;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--stroke);
+      background: rgba(5,8,22,.35);
+      color:var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .post-body{padding:14px 14px 16px}
+    .post h3{margin:0 0 6px; font-size:15px; line-height:1.25}
+    .post p{margin:0 0 12px; color:var(--muted); font-size:13px; line-height:1.55}
+
+    .meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+    }
+
+    /* Sidebar */
+    .sidebar{
+      position:sticky;
+      top:86px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .box{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+
+    .box h3{margin:0 0 10px; font-size:14px}
+    .box p{margin:0; color:var(--muted); font-size:13px; line-height:1.6}
+
+    .profile{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .avatar{
+      width:44px;
+      height:44px;
+      border-radius:16px;
+      background: linear-gradient(135deg, rgba(34,197,94,.9), rgba(124,92,255,.9));
+      border:1px solid rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+    }
+
+    .profile strong{display:block; font-size:13px}
+    .profile small{display:block; color:var(--muted)}
+
+    .divider{height:1px; background: var(--stroke); margin:12px 0}
+
+    .video{
+      width:100%;
+      aspect-ratio: 16/9;
+      border-radius: 18px;
+      border:1px solid var(--stroke);
+      overflow:hidden;
+      background: rgba(5,8,22,.45);
+    }
+
+    .video iframe{width:100%; height:100%; border:0}
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:80;
+    }
+
+    .modal.open{display:flex}
+
+    .modal-card{
+      width:min(860px, 100%);
+      border-radius: 26px;
+      border:1px solid var(--stroke);
+      background: rgba(10,14,34,.88);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .modal-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      padding:16px 16px 0;
+    }
+
+    .modal-top h3{margin:0; font-size:16px}
+    .modal-top p{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.6}
+
+    .close{
+      border:none;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      color:var(--text);
+      border-radius: 16px;
+      padding:10px 12px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+    .modal-body{padding:16px}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:12px;
+    }
+
+    .left-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+    .iconbtn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 16px;
+      cursor:pointer;
+      transition:.2s ease;
+      font-weight:800;
+      font-size:13px;
+    }
+
+    .iconbtn:hover{transform: translateY(-1px)}
+
+    .iconbtn.like.active{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.10)}
+
+    .count{color:var(--muted); font-weight:700; font-size:12px}
+
+    .comments{
+      margin-top:14px;
+      border-top:1px solid var(--stroke);
+      padding-top:14px;
+    }
+
+    .comments h4{margin:0 0 10px; font-size:13px}
+
+    .comment-form{display:flex; gap:10px; flex-wrap:wrap}
+
+    .comment-form input{
+      flex:1;
+      min-width:220px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: rgba(5,8,22,.45);
+      color:var(--text);
+      outline:none;
+    }
+
+    .comment-list{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+
+    .comment{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      border-radius: 18px;
+      padding:12px;
+    }
+
+    .comment .who{font-weight:900; font-size:12px}
+    .comment .txt{color:var(--muted); font-size:13px; margin-top:4px; line-height:1.5}
+
+    footer{
+      margin:28px 0 18px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      opacity:.9;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr;}
+      .sidebar{position:static;}
+      .cards{grid-template-columns:1fr;}
+      .brand{min-width:auto}
+      .right{min-width:auto}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto !important}
+      .orb{animation:none}
+      .post:hover{transform:none}
+      .btn:hover{transform:none}
+      .iconbtn:hover{transform:none}
+      .chip:hover{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>GJ</span></div>
+        <div>
+          <h1>GJ Findings</h1>
+          <p>Why? How? When? • Science + Social Thoughts</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="chip" href="#home">Home</a>
+        <a class="chip" href="#blogs">Blogs</a>
+        <a class="chip" href="#videos">Videos</a>
+        <a class="chip" href="#about">About</a>
+        <a class="chip" href="#contact">Contact</a>
+      </nav>
+
+      <div class="right">
+        <!-- Visitor Counter (DEMO - local only) -->
+        <div class="counter" title="This demo counter works on your browser only. For real visitors you need Analytics / backend.">
+          <div class="label">Today Visits</div>
+          <div class="value" id="todayCount">0</div>
+        </div>
+        <button class="btn secondary" id="openAdmin">Add Post</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="kicker">🔍 Curiosity-driven content by <strong style="margin-left:6px; color: var(--text)">Ganesh Jadhav</strong></div>
+        <h2 class="title">Interesting blogs & videos that start with a question…</h2>
+        <p class="subtitle">
+          Welcome to <strong>GJ Findings</strong> — a space for <strong>science facts</strong>, <strong>technical explainers</strong>,
+          and <strong>social thoughts</strong>. Every post is designed to make you think: <em>Why?</em> <em>How?</em> <em>When?</em>
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#blogs">Read Latest Blogs</a>
+          <a class="btn secondary" href="#videos">Watch Videos</a>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Highlights">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-weight:900; font-size:14px;">Trending Questions</div>
+            <div style="color:var(--muted); font-size:12px; margin-top:4px;">Quick topics you can explore</div>
+          </div>
+          <div class="pill" style="font-size:12px;">✨ Fresh</div>
+        </div>
+
+        <div class="question-grid">
+          <div class="qcard">
+            <h3>Why do we feel motivated some days?</h3>
+            <p>Science of habits, dopamine & discipline.</p>
+          </div>
+          <div class="qcard">
+            <h3>How does AI understand language?</h3>
+            <p>Simple explainers without heavy math.</p>
+          </div>
+          <div class="qcard">
+            <h3>When should we invest vs save?</h3>
+            <p>Practical money psychology.</p>
+          </div>
+          <div class="qcard">
+            <h3>Why do societies change fast?</h3>
+            <p>Culture, tech, and human behavior.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="pill">#Science</span>
+          <span class="pill">#Technology</span>
+          <span class="pill">#Social</span>
+          <span class="pill">#Mindset</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <!-- Main content -->
+      <div>
+        <div class="section-title" id="blogs">
+          <h2>Latest Blogs</h2>
+          <span>Click any card to open • Like, Comment & Share</span>
+        </div>
+
+        <div class="search">
+          <input id="searchInput" placeholder="Search posts (example: AI, habits, science, society...)" />
+          <div class="tabs" role="tablist" aria-label="Categories">
+            <div class="tab active" data-filter="all" role="tab">All</div>
+            <div class="tab" data-filter="science" role="tab">Science</div>
+            <div class="tab" data-filter="tech" role="tab">Tech</div>
+            <div class="tab" data-filter="social" role="tab">Social</div>
+          </div>
+        </div>
+
+        <div class="cards" id="postGrid"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="box" id="videos">
+          <h3>Featured Video</h3>
+          <p>Replace the YouTube link in code to show your own video.</p>
+          <div style="height:10px"></div>
+          <div class="video" aria-label="Video player">
+            <iframe id="ytFrame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="GJ Findings Video" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="box" id="about">
+          <div class="profile">
+            <div class="avatar">GJ</div>
+            <div>
+              <strong>Ganesh Jadhav</strong>
+              <small>Creator • Blogger • Curious Mind</small>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <p>
+            I write simple, practical posts about <strong>science</strong>, <strong>technology</strong> and <strong>social thinking</strong>.
+            My goal is to make complex ideas feel easy and interesting.
+          </p>
+        </div>
+
+        <div class="box" id="contact">
+          <h3>Contact</h3>
+          <p>
+            📧 Email: <a href="mailto:yourmail@example.com" style="text-decoration:underline">yourmail@example.com</a><br/>
+            🌐 Website: <span style="color:var(--text)">GJ Findings</span>
+          </p>
+          <div style="height:10px"></div>
+          <button class="btn" id="copyEmail">Copy Email</button>
+        </div>
+
+        <div class="box">
+          <h3>Real Visitor Counter (Recommended)</h3>
+          <p>
+            The top-left counter is a <strong>demo</strong> (works only on your device).
+            For real daily visitors, use <strong>Google Analytics</strong> or a simple backend counter.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      © <span id="year"></span> GJ Findings • Built with ❤️ by Ganesh Jadhav
+    </footer>
+  </main>
+
+  <!-- Post Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Post details">
+      <div class="modal-top">
+        <div>
+          <h3 id="modalTitle">Title</h3>
+          <p id="modalDesc">Description</p>
+        </div>
+        <button class="close" id="closeModal">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cover" id="modalCover" style="border-radius:20px"></div>
+
+        <div class="actions">
+          <div class="left-actions">
+            <button class="iconbtn like" id="likeBtn">❤️ Like <span class="count" id="likeCount">0</span></button>
+            <button class="iconbtn" id="shareBtn">🔗 Share</button>
+          </div>
+          <div class="pill" id="modalCategory">Category</div>
+        </div>
+
+        <div class="comments">
+          <h4>Comments</h4>
+          <div class="comment-form">
+            <input id="nameInput" placeholder="Your name" />
+            <input id="commentInput" placeholder="Write a comment..." />
+            <button class="btn" id="addComment">Post Comment</button>
+          </div>
+          <div class="comment-list" id="commentList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal (simple local post creator) -->
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Add new post">
+      <div class="modal-top">
+        <div>
+          <h3>Add a New Post (Local Demo)</h3>
+          <p>Posts are saved in your browser (localStorage). For a real blog, connect to WordPress / Blogger / a backend.</p>
+        </div>
+        <button class="close" id="closeAdmin">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <input id="newTitle" placeholder="Post title (Example: Why do we procrastinate?)" style="padding:12px 14px; border-radius:16px; border:1px solid var(--stroke); background: rgba(5,8,22,.45); color:var(--text); outline:none;" />
+          <select id="newCategory" style="padding:12px 14px; border-radius:16px; border:1px solid var(--stroke); background: rgba(5,8,22,.45); color:var(--text); outline:none;">
+            <option value="science">Science</option>
+            <option value="tech">Tech</option>
+            <option value="social">Social</option>
+          </select>
+        </div>
+        <div style="height:10px"></div>
+        <input id="newDesc" placeholder="Short description" style="width:100%; padding:12px 14px; border-radius:16px; border:1px solid var(--stroke); background: rgba(5,8,22,.45); color:var(--text); outline:none;" />
+        <div style="height:10px"></div>
+        <input id="newVideo" placeholder="Optional YouTube URL (Example: https://youtu.be/xxxx)" style="width:100%; padding:12px 14px; border-radius:16px; border:1px solid var(--stroke); background: rgba(5,8,22,.45); color:var(--text); outline:none;" />
+        <div style="height:12px"></div>
+        <button class="btn" id="savePost">Save Post</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =============================
+    // 1) Visitor Counter (DEMO)
+    // =============================
+    // This counts visits per day on the SAME device/browser only.
+    // For real visitors across the internet, use Google Analytics / backend.
+    (function visitorCounter(){
+      const todayKey = new Date().toISOString().slice(0,10); // YYYY-MM-DD
+      const key = `gjf_visits_${todayKey}`;
+      const count = Number(localStorage.getItem(key) || 0) + 1;
+      localStorage.setItem(key, String(count));
+      document.getElementById('todayCount').textContent = count;
+    })();
+
+    // =============================
+    // 2) Default Posts
+    // =============================
+    const defaultPosts = [
+      {
+        id: "p1",
+        title: "Why do we procrastinate even when we know it's harmful?",
+        desc: "A simple explanation of the brain's reward system and how to beat procrastination.",
+        category: "social",
+        date: "Today",
+      },
+      {
+        id: "p2",
+        title: "How does Artificial Intelligence understand our language?",
+        desc: "A beginner-friendly explanation of how AI reads, predicts, and responds.",
+        category: "tech",
+        date: "Today",
+      },
+      {
+        id: "p3",
+        title: "When does a habit become your identity?",
+        desc: "Small actions repeated daily can reshape your confidence and mindset.",
+        category: "science",
+        date: "This week",
+      },
+      {
+        id: "p4",
+        title: "Why do some ideas spread faster than facts?",
+        desc: "Social psychology, attention economy, and the truth about virality.",
+        category: "social",
+        date: "This week",
+      },
+    ];
+
+    const STORAGE_KEY = "gj_findings_posts_v1";
+
+    function loadPosts(){
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if(!saved){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultPosts));
+        return [...defaultPosts];
+      }
+      try{ return JSON.parse(saved) || [...defaultPosts]; }
+      catch{ return [...defaultPosts]; }
+    }
+
+    function savePosts(posts){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    let posts = loadPosts();
+
+    // =============================
+    // 3) Render Posts
+    // =============================
+    const postGrid = document.getElementById('postGrid');
+    const searchInput = document.getElementById('searchInput');
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+
+    let activeFilter = 'all';
+
+    function prettyCategory(cat){
+      if(cat === 'science') return 'Science';
+      if(cat === 'tech') return 'Tech';
+      if(cat === 'social') return 'Social';
+      return 'All';
+    }
+
+    function makeCoverBadge(cat){
+      return `#${prettyCategory(cat)} • Why? How? When?`;
+    }
+
+    function render(){
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const filtered = posts.filter(p => {
+        const matchesFilter = activeFilter === 'all' ? true : p.category === activeFilter;
+        const matchesSearch = (p.title + ' ' + p.desc).toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      postGrid.innerHTML = '';
+
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'post';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open post: ${p.title}`);
+
+        card.innerHTML = `
+          <div class="cover">
+            <div class="badge">${makeCoverBadge(p.category)}</div>
+          </div>
+          <div class="post-body">
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.desc)}</p>
+            <div class="meta">
+              <span class="pill">${prettyCategory(p.category)}</span>
+              <span>${escapeHtml(p.date || '')}</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openPost(p.id));
+        card.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' ') openPost(p.id);
+        });
+
+        postGrid.appendChild(card);
+      });
+
+      if(filtered.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'box';
+        empty.innerHTML = `<h3>No posts found</h3><p>Try a different keyword or category.</p>`;
+        postGrid.appendChild(empty);
+      }
+    }
+
+    // =============================
+    // 4) Modal + Like/Comment/Share
+    // =============================
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalCategory = document.getElementById('modalCategory');
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCount = document.getElementById('likeCount');
+    const shareBtn = document.getElementById('shareBtn');
+    const commentList = document.getElementById('commentList');
+    const addCommentBtn = document.getElementById('addComment');
+    const nameInput = document.getElementById('nameInput');
+    const commentInput = document.getElementById('commentInput');
+
+    let currentPostId = null;
+
+    function likeKey(id){ return `gjf_like_${id}`; }
+    function commentKey(id){ return `gjf_comments_${id}`; }
+
+    function getLikes(id){
+      return Number(localStorage.getItem(likeKey(id)) || 0);
+    }
+
+    function isLiked(id){
+      return localStorage.getItem(likeKey(id) + '_state') === '1';
+    }
+
+    function setLiked(id, state){
+      localStorage.setItem(likeKey(id) + '_state', state ? '1' : '0');
+    }
+
+    function setLikes(id, n){
+      localStorage.setItem(likeKey(id), String(n));
+    }
+
+    function getComments(id){
+      try{
+        return JSON.parse(localStorage.getItem(commentKey(id)) || '[]');
+      }catch{ return []; }
+    }
+
+    function setComments(id, arr){
+      localStorage.setItem(commentKey(id), JSON.stringify(arr));
+    }
+
+    function openPost(id){
+      const p = posts.find(x => x.id === id);
+      if(!p) return;
+
+      currentPostId = id;
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalCategory.textContent = prettyCategory(p.category);
+
+      // likes
+      const likes = getLikes(id);
+      likeCount.textContent = likes;
+      const liked = isLiked(id);
+      likeBtn.classList.toggle('active', liked);
+
+      // comments
+      renderComments();
+
+      // open
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      // update URL hash (optional)
+      history.replaceState(null, '', `#post-${id}`);
+    }
+
+    function closePost(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      currentPostId = null;
+      history.replaceState(null, '', '#blogs');
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closePost);
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closePost();
+    });
+
+    likeBtn.addEventListener('click', () => {
+      if(!currentPostId) return;
+      const liked = isLiked(currentPostId);
+      const current = getLikes(currentPostId);
+      const next = liked ? Math.max(0, current - 1) : current + 1;
+      setLikes(currentPostId, next);
+      setLiked(currentPostId, !liked);
+      likeCount.textContent = next;
+      likeBtn.classList.toggle('active', !liked);
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      if(!currentPostId) return;
+      const p = posts.find(x => x.id === currentPostId);
+      const shareData = {
+        title: p.title,
+        text: p.desc,
+        url: window.location.href
+      };
+
+      try{
+        if(navigator.share){
+          await navigator.share(shareData);
+        }else{
+          await navigator.clipboard.writeText(shareData.url);
+          alert('Link copied! You can paste it on WhatsApp / Instagram / Facebook / X.');
+        }
+      }catch(err){
+        // user cancelled
+      }
+    });
+
+    function renderComments(){
+      if(!currentPostId) return;
+      const items = getComments(currentPostId);
+      commentList.innerHTML = '';
+
+      if(items.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'comment';
+        empty.innerHTML = `<div class="who">Be the first to comment ✨</div><div class="txt">Your thoughts can help others.</div>`;
+        commentList.appendChild(empty);
+        return;
+      }
+
+      items.slice().reverse().forEach(c => {
+        const el = document.createElement('div');
+        el.className = 'comment';
+        el.innerHTML = `<div class="who">${escapeHtml(c.name || 'Anonymous')}</div><div class="txt">${escapeHtml(c.text || '')}</div>`;
+        commentList.appendChild(el);
+      });
+    }
+
+    addCommentBtn.addEventListener('click', () => {
+      if(!currentPostId) return;
+      const name = (nameInput.value || '').trim();
+      const text = (commentInput.value || '').trim();
+      if(!text){
+        alert('Please write a comment.');
+        return;
+      }
+      const items = getComments(currentPostId);
+      items.push({ name: name || 'Anonymous', text, ts: Date.now() });
+      setComments(currentPostId, items);
+      commentInput.value = '';
+      renderComments();
+    });
+
+    // =============================
+    // 5) Search + Tabs
+    // =============================
+    searchInput.addEventListener('input', render);
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        activeFilter = t.dataset.filter;
+        render();
+      });
+    });
+
+    // =============================
+    // 6) Admin - Add Post (local demo)
+    // =============================
+    const adminModal = document.getElementById('adminModal');
+    const openAdmin = document.getElementById('openAdmin');
+    const closeAdmin = document.getElementById('closeAdmin');
+    const savePost = document.getElementById('savePost');
+
+    openAdmin.addEventListener('click', () => {
+      adminModal.classList.add('open');
+      adminModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeAdminModal(){
+      adminModal.classList.remove('open');
+      adminModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    closeAdmin.addEventListener('click', closeAdminModal);
+    adminModal.addEventListener('click', (e) => {
+      if(e.target === adminModal) closeAdminModal();
+    });
+
+    savePost.addEventListener('click', () => {
+      const title = (document.getElementById('newTitle').value || '').trim();
+      const category = document.getElementById('newCategory').value;
+      const desc = (document.getElementById('newDesc').value || '').trim();
+      const video = (document.getElementById('newVideo').value || '').trim();
+
+      if(!title || !desc){
+        alert('Please enter title and description.');
+        return;
+      }
+
+      const id = 'p' + Math.random().toString(16).slice(2);
+      posts.unshift({ id, title, desc, category, date: new Date().toLocaleDateString(), video });
+      savePosts(posts);
+
+      // If video link provided, update featured video
+      if(video){
+        const embed = toYoutubeEmbed(video);
+        if(embed) document.getElementById('ytFrame').src = embed;
+      }
+
+      // clear
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newDesc').value = '';
+      document.getElementById('newVideo').value = '';
+
+      closeAdminModal();
+      render();
+    });
+
+    // =============================
+    // 7) Utilities
+    // =============================
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function toYoutubeEmbed(url){
+      try{
+        // supports youtu.be/ID or youtube.com/watch?v=ID
+        const u = new URL(url);
+        if(u.hostname.includes('youtu.be')){
+          const id = u.pathname.replace('/', '');
+          return id ? `https://www.youtube.com/embed/${id}` : null;
+        }
+        if(u.hostname.includes('youtube.com')){
+          const id = u.searchParams.get('v');
+          return id ? `https://www.youtube.com/embed/${id}` : null;
+        }
+        return null;
+      }catch{ return null; }
+    }
+
+    // Copy email
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      const email = 'yourmail@example.com';
+      try{
+        await navigator.clipboard.writeText(email);
+        alert('Email copied: ' + email);
+      }catch{
+        alert('Copy not supported in this browser. Email: ' + email);
+      }
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Deep link open post if hash contains #post-id
+    window.addEventListener('load', () => {
+      render();
+      const h = location.hash || '';
+      if(h.startsWith('#post-')){
+        const id = h.replace('#post-','');
+        openPost(id);
+      }
+    });
+
+    // Close modal with ESC
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        if(modal.classList.contains('open')) closePost();
+        if(adminModal.classList.contains('open')) closeAdminModal();
+      }
+    });
+  </script>
+</body>
+</html>
